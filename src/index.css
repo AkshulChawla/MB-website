@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+  Market Blueprints — Design Tokens
+  Deep navy base, cyan as the primary interactive accent,
+  gold reserved for sparing premium highlights.
+*/
+@theme {
+  /* Colors */
+  --color-navy: #05071f;
+  --color-surface: #0b1028;
+  --color-surface-raised: #111737;
+  --color-accent: #12cfe8;
+  --color-accent-strong: #0eb6cc;
+  --color-gold: #d4a72c;
+  --color-foreground: #f5f7fa;
+  --color-muted: #a7b0c0;
+  --color-line: rgb(255 255 255 / 8%);
+  --color-line-strong: rgb(255 255 255 / 16%);
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui,
+    sans-serif;
+
+  /* Radii — cards 12–16px, buttons 8–10px */
+  --radius-card: 14px;
+  --radius-btn: 9px;
+
+  /* Shadows — subtle; cyan glow reserved for hero-level elements */
+  --shadow-soft: 0 2px 8px rgb(0 0 0 / 25%);
+  --shadow-card: 0 8px 24px rgb(0 0 0 / 30%);
+  --shadow-glow: 0 0 48px 0 rgb(18 207 232 / 14%);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 0.6s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.9s var(--ease-out-soft) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Keep anchored sections clear of the sticky navbar when jumped to. */
+  section[id],
+  footer[id],
+  [data-legal-section] {
+    scroll-margin-top: 4.75rem;
+  }
+
+  body {
+    @apply bg-navy font-sans text-foreground antialiased;
+  }
+
+  ::selection {
+    background-color: rgb(18 207 232 / 25%);
+  }
+
+  /* Entrance animations are decorative — skip them for reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .animate-fade-in {
+      animation: none;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-foreground;
+    text-wrap: balance;
+  }
+}
