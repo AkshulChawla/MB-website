@@ -10,13 +10,13 @@ type TradingBlueprintProps = {
   className?: string
 }
 
-const NEUTRAL_LINE = 'rgb(255 255 255 / 20%)'
-const CYAN = 'var(--color-accent)'
-const GOLD = 'var(--color-gold)'
+const NEUTRAL_LINE = 'rgb(255 255 255 / 18%)'
+const GOLD = 'var(--color-accent)'
+const GOLD_SOFT = 'rgb(255 215 0 / 55%)'
 const NODE_FILL = 'var(--color-surface-raised)'
-const NODE_STROKE = 'rgb(255 255 255 / 15%)'
-const LABEL_FILL = 'rgb(245 247 250 / 88%)'
-const STEP_FILL = 'rgb(167 176 192 / 55%)'
+const NODE_STROKE = 'rgb(255 215 0 / 22%)'
+const LABEL_FILL = 'rgb(255 255 255 / 92%)'
+const STEP_FILL = 'rgb(133 133 133 / 90%)'
 
 type StageNodeProps = {
   cx: number
@@ -40,7 +40,7 @@ function StageNode({ cx, cy, w = 104, h = 32, label, step, gold = false }: Stage
         height={h}
         rx={6}
         fill={NODE_FILL}
-        stroke={gold ? 'rgb(212 167 44 / 50%)' : NODE_STROKE}
+        stroke={gold ? 'rgb(255 215 0 / 70%)' : NODE_STROKE}
         strokeWidth={1}
       />
       <text x={x} y={y - 7} fontSize={7} letterSpacing={1} fill={STEP_FILL} className="font-mono">
@@ -76,7 +76,7 @@ export default function TradingBlueprint({ className = '' }: TradingBlueprintPro
     <div
       role="img"
       aria-label="Schematic of the Market Blueprints trading process: market, analysis and risk feed a central trading blueprint, which drives setup, execution and review — with review looping back to the market."
-      className={`relative overflow-hidden rounded-card border border-line bg-surface/70 shadow-glow backdrop-blur-sm ${className}`}
+      className={`relative overflow-hidden rounded-card border border-line bg-surface shadow-card ${className}`}
     >
       {/* Faint internal drafting grid */}
       <div
@@ -94,13 +94,11 @@ export default function TradingBlueprint({ className = '' }: TradingBlueprintPro
       <div className="relative p-5 sm:p-7">
         {/* Panel title block, drawn like a drawing header */}
         <div className="mb-5 flex items-center justify-between border-b border-line pb-3.5">
-          <span className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+          <span className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Trading System — Schematic
+            How a trade is built
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted/70">
-            MB-01
-          </span>
+          <span className="text-[11px] uppercase tracking-[0.18em] text-faint">01 — 06</span>
         </div>
 
         <svg viewBox="0 0 460 368" fill="none" aria-hidden="true" className="block h-auto w-full">
@@ -111,7 +109,7 @@ export default function TradingBlueprint({ className = '' }: TradingBlueprintPro
           </defs>
 
           {/* Very subtle cyan glow behind the central element */}
-          <ellipse cx={230} cy={208} rx={120} ry={55} fill={CYAN} opacity={0.07} filter="url(#mb-glow)" />
+          <ellipse cx={230} cy={208} rx={90} ry={40} fill={GOLD} opacity={0.06} filter="url(#mb-glow)" />
 
           {/* Connecting lines — revealed slightly after the panel fades in */}
           <g className="animate-fade-in" style={{ animationDelay: '500ms' }}>
@@ -119,16 +117,16 @@ export default function TradingBlueprint({ className = '' }: TradingBlueprintPro
             <path d="M230 61 V84 M128 84 H332 M128 84 V106 M332 84 V106" stroke={NEUTRAL_LINE} strokeWidth={1} />
             {/* Analysis + risk converge into the central blueprint */}
             <path d="M128 138 V160 M332 138 V160 M128 160 H332" stroke={NEUTRAL_LINE} strokeWidth={1} />
-            <path d="M230 160 V176" stroke="rgb(18 207 232 / 55%)" strokeWidth={1.2} />
+            <path d="M230 160 V176" stroke={GOLD_SOFT} strokeWidth={1.2} />
             {/* Central blueprint out to setup / execution / review */}
             <path d="M230 240 V264 M120 264 H340 M120 264 V284 M230 264 V284 M340 264 V284" stroke={NEUTRAL_LINE} strokeWidth={1} />
             {/* Gold feedback loop: review back to market */}
-            <path d="M390 300 H426 V44 H286" stroke="rgb(212 167 44 / 55%)" strokeWidth={1} strokeDasharray="4 4" />
+            <path d="M390 300 H426 V44 H286" stroke="rgb(255 140 0 / 70%)" strokeWidth={1} strokeDasharray="4 4" />
 
             {/* Junction markers */}
-            <circle cx={230} cy={84} r={2.5} fill={CYAN} />
-            <circle cx={230} cy={160} r={2.5} fill={CYAN} />
-            <circle cx={230} cy={264} r={2.5} fill={CYAN} />
+            <circle cx={230} cy={84} r={2.5} fill={GOLD} />
+            <circle cx={230} cy={160} r={2.5} fill={GOLD} />
+            <circle cx={230} cy={264} r={2.5} fill={GOLD} />
             <circle cx={426} cy={300} r={2} fill={GOLD} />
             <circle cx={426} cy={44} r={2} fill={GOLD} />
 
@@ -138,7 +136,7 @@ export default function TradingBlueprint({ className = '' }: TradingBlueprintPro
               y={140}
               fontSize={7}
               letterSpacing={2}
-              fill="rgb(212 167 44 / 60%)"
+              fill="rgb(255 140 0 / 75%)"
               transform="rotate(90 434 140)"
               className="font-mono"
             >
@@ -168,13 +166,13 @@ export default function TradingBlueprint({ className = '' }: TradingBlueprintPro
               height={64}
               rx={8}
               fill="var(--color-surface)"
-              stroke="rgb(18 207 232 / 60%)"
+              stroke="rgb(255 215 0 / 55%)"
               strokeWidth={1.2}
             />
             {/* Cyan corner brackets for drafting emphasis */}
             <path
               d="M145 172 H134 V183 M315 172 H326 V183 M145 244 H134 V233 M315 244 H326 V233"
-              stroke={CYAN}
+              stroke={GOLD}
               strokeWidth={1.2}
             />
             <text
@@ -213,7 +211,7 @@ export default function TradingBlueprint({ className = '' }: TradingBlueprintPro
             textAnchor="end"
             fontSize={7}
             letterSpacing={1.5}
-            fill="rgb(212 167 44 / 55%)"
+            fill="rgb(255 140 0 / 70%)"
             className="font-mono"
           >
             CONTINUOUS LOOP

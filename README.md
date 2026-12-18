@@ -6,7 +6,7 @@ Professional trading education platform. **Learn. Plan. Execute.**
 
 - React 19 + TypeScript (Vite)
 - Tailwind CSS v4 (theme configured via `@theme` in `src/index.css`)
-- Fonts: Inter (body) and Space Grotesk (headings) via Google Fonts
+- Fonts: Inter (body) and Plus Jakarta Sans (headings) via Google Fonts
 
 ## Getting started
 
@@ -21,23 +21,25 @@ All brand tokens live in `src/index.css`:
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `navy` | `#05071F` | Page background |
-| `surface` | `#0B1028` | Cards, panels |
-| `accent` | `#12CFE8` | Primary interactive color (cyan) |
-| `gold` | `#D4A72C` | Sparing premium accent |
-| `foreground` | `#F5F7FA` | Primary text |
-| `muted` | `#A7B0C0` | Secondary text |
-| `line` | `rgba(255,255,255,0.08)` | Borders |
+| `navy` | `#080808` | Page background |
+| `ink` | `#111111` | Alternate sections, footer |
+| `surface` | `#171717` | Cards, panels |
+| `surface-raised` | `#202020` | Elevated fills |
+| `accent` | `#FFD700` | Primary gold — buttons, key highlights |
+| `gold` | `#F5A623` | Secondary gold — eyebrows, warmer emphasis |
+| `foreground` | `#FFFFFF` | Primary text |
+| `muted` | `#B8B8B8` | Secondary text |
+| `faint` | `#858585` | Muted text |
+| `line` | `rgba(255, 215, 0, 0.16)` | Borders |
 
-Reusable components are in `src/components/`. The current root route renders a
-temporary design-system preview (`src/pages/StyleGuide.tsx`) — remove it once
-real pages exist.
+Reusable components are in `src/components/`. The homepage is `src/pages/Home.tsx`.
+`src/pages/StyleGuide.tsx` is an internal token preview and is not routed.
 
 ## Logo
 
-Place the finalized logo at `public/assets/market-blueprints-logo.png`.
-The `Logo` component picks it up automatically and falls back to a typographic
-wordmark until the file exists.
+The monogram lives at `public/assets/market-blueprints-mark.jpg`.
+The `Logo` component renders it at its original aspect ratio and sets the
+wordmark in type beside it.
 
 ## Roadmap
 

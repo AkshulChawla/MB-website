@@ -2,41 +2,46 @@
 
 /*
   Market Blueprints — Design Tokens
-  Deep navy base, cyan as the primary interactive accent,
-  gold reserved for sparing premium highlights.
+  Near-black field, metallic gold used only for emphasis:
+  headings that need a highlight, buttons, icons, and hairline borders.
 */
 @theme {
   /* Colors */
-  --color-navy: #05071f;
-  --color-surface: #0b1028;
-  --color-surface-raised: #111737;
-  --color-accent: #12cfe8;
-  --color-accent-strong: #0eb6cc;
-  --color-gold: #d4a72c;
-  --color-foreground: #f5f7fa;
-  --color-muted: #a7b0c0;
-  --color-line: rgb(255 255 255 / 8%);
-  --color-line-strong: rgb(255 255 255 / 16%);
+  --color-navy: #080808;
+  --color-ink: #111111;
+  --color-surface: #171717;
+  --color-surface-raised: #202020;
+  --color-accent: #ffd700;
+  --color-accent-strong: #f5a623;
+  --color-gold: #f5a623;
+  --color-orange: #ff8c00;
+  --color-foreground: #ffffff;
+  --color-muted: #b8b8b8;
+  --color-faint: #858585;
+  --color-line: rgb(255 215 0 / 16%);
+  --color-line-strong: rgb(255 215 0 / 32%);
 
-  /* Typography */
+  /* Typography — Plus Jakarta Sans for headings, Inter for body */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui,
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui,
     sans-serif;
 
-  /* Radii — cards 12–16px, buttons 8–10px */
-  --radius-card: 14px;
-  --radius-btn: 9px;
+  /* Radii — restrained, not pill-shaped */
+  --radius-card: 12px;
+  --radius-btn: 8px;
 
-  /* Shadows — subtle; cyan glow reserved for hero-level elements */
-  --shadow-soft: 0 2px 8px rgb(0 0 0 / 25%);
-  --shadow-card: 0 8px 24px rgb(0 0 0 / 30%);
-  --shadow-glow: 0 0 48px 0 rgb(18 207 232 / 14%);
+  /* Shadows — depth from darkness, not from glow */
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-card: 0 16px 40px rgb(0 0 0 / 35%);
+  --shadow-glow: 0 0 40px 0 rgb(255 140 0 / 10%);
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-up: fade-up 0.6s var(--ease-out-soft) both;
   --animate-fade-in: fade-in 0.9s var(--ease-out-soft) both;
+  --animate-live-dot: live-dot 1.6s ease-out infinite;
+  --animate-live-label: live-label 2.4s ease-in-out infinite;
 
   @keyframes fade-up {
     from {
@@ -57,6 +62,28 @@
       opacity: 1;
     }
   }
+
+  @keyframes live-dot {
+    0% {
+      box-shadow: 0 0 0 0 rgb(255 59 48 / 65%);
+    }
+    70% {
+      box-shadow: 0 0 0 7px rgb(255 59 48 / 0%);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(255 59 48 / 0%);
+    }
+  }
+
+  @keyframes live-label {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
 }
 
 @layer base {
@@ -68,21 +95,25 @@
   section[id],
   footer[id],
   [data-legal-section] {
-    scroll-margin-top: 4.75rem;
+    scroll-margin-top: 7.75rem;
   }
 
   body {
     @apply bg-navy font-sans text-foreground antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: rgb(18 207 232 / 25%);
+    background-color: rgb(255 215 0 / 28%);
+    color: #080808;
   }
 
   /* Entrance animations are decorative — skip them for reduced motion. */
   @media (prefers-reduced-motion: reduce) {
     .animate-fade-up,
-    .animate-fade-in {
+    .animate-fade-in,
+    .animate-live-dot,
+    .animate-live-label {
       animation: none;
     }
   }

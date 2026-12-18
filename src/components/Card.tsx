@@ -9,7 +9,7 @@ type CardProps = {
 /** Dark surface panel. Set `interactive` for hover border + lift on clickable cards. */
 export default function Card({ children, interactive = false, className = '' }: CardProps) {
   const hover = interactive
-    ? 'transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/35'
+    ? 'transition-colors duration-200 hover:border-line-strong'
     : ''
 
   return (

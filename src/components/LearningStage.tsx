@@ -128,7 +128,7 @@ export default function LearningStage({
           </span>
           <span aria-hidden="true" className="h-px flex-1 bg-line" />
         </div>
-        <h3 className="mt-4 text-lg font-semibold uppercase tracking-[0.06em] md:text-base lg:text-[15px]">
+        <h3 className="mt-4 text-lg font-semibold md:text-base lg:text-[15px]">
           {title}
         </h3>
         <p className="mt-2.5 text-sm font-medium leading-relaxed text-foreground/85">{lead}</p>

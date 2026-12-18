@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Container from './Container'
 import SectionHeading from './SectionHeading'
 import DifferentiatorCard from './DifferentiatorCard'
+import Button from './Button'
 
 /**
  * Minimal geometric icons for the four principles — abstract technical
@@ -79,15 +80,8 @@ const DIFFERENTIATORS = [
   },
 ]
 
-const CTA_LABEL = 'Explore the Learning Path'
-/** Future Courses page route — plain anchor for now, no router dependency. */
-const CTA_HREF = '/courses'
-
-const ctaClasses =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-btn border border-line-strong ' +
-  'bg-surface px-5 text-sm font-medium text-foreground transition-colors duration-200 ' +
-  'hover:border-accent/40 hover:bg-surface-raised focus-visible:outline-2 ' +
-  'focus-visible:outline-offset-2 focus-visible:outline-accent'
+const CTA_LABEL = 'Explore the learning path'
+const CTA_HREF = '/#learning-journey'
 
 /**
  * "Why Market Blueprints" — brand positioning section directly below Free
@@ -126,20 +120,6 @@ export default function WhyMarketBlueprints() {
       aria-labelledby="why-market-blueprints-heading"
       className="relative overflow-hidden border-t border-line"
     >
-      {/* Drafting hairline on the right — alternates with free education's left-edge detail */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden lg:block">
-        <div className="absolute inset-y-16 right-5 w-px bg-line" />
-        <div className="absolute right-[17px] top-1/4 h-10 w-[3px] rounded-full bg-accent/30" />
-      </div>
-
-      {/* Drawing-sheet annotation, continuing the page numbering */}
-      <p
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 right-8 hidden font-mono text-[10px] tracking-[0.2em] text-muted/40 md:block"
-      >
-        MB / WHY BLUEPRINTS · 005
-      </p>
-
       <Container className="relative">
         <div className="py-20 sm:py-24 lg:py-28">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[45fr_55fr] lg:gap-14 xl:gap-20">
@@ -171,27 +151,13 @@ export default function WhyMarketBlueprints() {
                 className={`mt-10 hidden lg:block ${reveal(200).className}`}
                 style={reveal(200).style}
               >
-                <a href={CTA_HREF} className={ctaClasses}>
+                <Button href={CTA_HREF} variant="secondary">
                   {CTA_LABEL}
-                  <span aria-hidden="true">→</span>
-                </a>
+                </Button>
               </div>
             </div>
 
-            {/* Right — the four principles, framed by technical corner marks */}
             <div className="relative">
-              <div aria-hidden="true" className="pointer-events-none absolute -inset-4 hidden lg:block">
-                <span className="absolute left-0 top-0 h-4 w-4 border-l border-t border-accent/25" />
-                <span className="absolute right-0 top-0 h-4 w-4 border-r border-t border-accent/25" />
-                <span className="absolute bottom-0 left-0 h-4 w-4 border-b border-l border-accent/25" />
-                <span className="absolute bottom-0 right-0 h-4 w-4 border-b border-r border-accent/25" />
-              </div>
-              {/* Register mark at the grid intersection */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 hidden h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-accent/30 sm:block"
-              />
-
               <ul className="grid list-none grid-cols-1 gap-5 sm:grid-cols-2">
                 {DIFFERENTIATORS.map((item, index) => (
                   <DifferentiatorCard key={item.number} {...item} {...reveal(160 + index * 90)} />
@@ -205,10 +171,9 @@ export default function WhyMarketBlueprints() {
             className={`mt-12 flex justify-center lg:hidden ${reveal(520).className}`}
             style={reveal(520).style}
           >
-            <a href={CTA_HREF} className={ctaClasses}>
+            <Button href={CTA_HREF} variant="secondary">
               {CTA_LABEL}
-              <span aria-hidden="true">→</span>
-            </a>
+            </Button>
           </div>
 
           <p

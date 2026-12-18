@@ -84,7 +84,7 @@ export default function VideoCard({
 
           {/* Circular play button overlay — cyan, brightens on hover */}
           <span className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-accent/40 bg-navy/75 pl-0.5 text-accent backdrop-blur-sm transition-all duration-200 group-hover:border-accent/80 group-hover:bg-navy/90 group-hover:text-accent-strong group-hover:shadow-glow">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-navy/80 text-accent ring-1 ring-accent/40 backdrop-blur-sm transition-colors duration-200 group-hover:bg-accent group-hover:text-navy">
               <PlayIcon />
             </span>
           </span>

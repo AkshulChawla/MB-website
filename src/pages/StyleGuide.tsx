@@ -14,12 +14,14 @@ import VideoCard from '../components/VideoCard'
  */
 
 const SWATCHES = [
-  { name: 'Deep Navy', className: 'bg-navy border border-line', value: '#05071F' },
-  { name: 'Dark Surface', className: 'bg-surface border border-line', value: '#0B1028' },
-  { name: 'Cyan (primary accent)', className: 'bg-accent', value: '#12CFE8' },
-  { name: 'Gold (premium accent)', className: 'bg-gold', value: '#D4A72C' },
-  { name: 'Primary Text', className: 'bg-foreground', value: '#F5F7FA' },
-  { name: 'Secondary Text', className: 'bg-muted', value: '#A7B0C0' },
+  { name: 'Background', className: 'bg-navy border border-line', value: '#080808' },
+  { name: 'Secondary', className: 'bg-ink border border-line', value: '#111111' },
+  { name: 'Card', className: 'bg-surface border border-line', value: '#171717' },
+  { name: 'Elevated', className: 'bg-surface-raised border border-line', value: '#202020' },
+  { name: 'Gold', className: 'bg-accent', value: '#FFD700' },
+  { name: 'Amber', className: 'bg-gold', value: '#F5A623' },
+  { name: 'Primary text', className: 'bg-foreground', value: '#FFFFFF' },
+  { name: 'Secondary text', className: 'bg-muted', value: '#B8B8B8' },
 ]
 
 function DemoSection({ label, children }: { label: string; children: React.ReactNode }) {

@@ -3,6 +3,7 @@ import Container from './Container'
 import SectionHeading from './SectionHeading'
 import BlueprintBackground from './BlueprintBackground'
 import Badge from './Badge'
+import Button from './Button'
 import { FEATURED_COURSES } from '../data/courses'
 import founderPortrait from '../assets/akshul-chawla.png'
 
@@ -46,9 +47,6 @@ export default function FeaturedCourses() {
   const titleLead = titleWords.slice(0, -1).join(' ')
   const titleAccent = titleWords[titleWords.length - 1]
 
-  // Evaluated at render time, so the thumbnail always shows the current year.
-  const currentYear = new Date().getFullYear()
-
   return (
     <section
       ref={sectionRef}
@@ -58,33 +56,19 @@ export default function FeaturedCourses() {
     >
       <BlueprintBackground className="opacity-70" />
 
-      {/* Drafting hairline on the right — mirrors the hero's left-edge detail */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden lg:block">
-        <div className="absolute inset-y-16 right-5 w-px bg-line" />
-        <div className="absolute right-[17px] top-1/4 h-10 w-[3px] rounded-full bg-accent/30" />
-      </div>
-
-      {/* Drawing-sheet annotation, continuing the hero/method numbering */}
-      <p
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 left-8 hidden font-mono text-[10px] tracking-[0.2em] text-muted/40 md:block"
-      >
-        MB / COURSES · 003
-      </p>
-
       <Container className="relative">
         <div className="py-20 sm:py-24 lg:py-28">
           <SectionHeading
             id="courses-heading"
-            eyebrow="Learn With Structure"
-            title="Build Your Trading Foundation."
-            description="One structured course, taught through live classes — designed to take you from the fundamentals of the markets to advanced trading concepts."
+            eyebrow="Courses & mentorship"
+            title="One course. Taught live."
+            description="Basic to Advance is taught through live classes — from how markets move, through price action, risk, and trading psychology."
             className={reveal(0).className}
           />
 
           {/* Spotlight card for the single course */}
           <article
-            className={`group relative mt-14 overflow-hidden rounded-card border border-accent/25 bg-surface transition-all duration-200 hover:-translate-y-1 hover:border-accent/45 md:mt-16 ${reveal(140).className}`}
+            className={`group relative mt-14 overflow-hidden rounded-card border border-line bg-surface transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-line-strong md:mt-16 ${reveal(140).className}`}
             style={reveal(140).style}
           >
             <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
@@ -100,6 +84,12 @@ export default function FeaturedCourses() {
                 </div>
 
                 <h3 className="mt-6 text-2xl font-semibold sm:text-3xl">{course.title}</h3>
+                {course.price != null && (
+                  <p className="mt-3 font-display text-3xl font-bold tracking-normal text-foreground sm:text-4xl">
+                    <span className="sr-only">Course fee </span>
+                    ₹ {course.price.toLocaleString('en-IN')}
+                  </p>
+                )}
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
                   {course.description}
                 </p>
@@ -116,20 +106,9 @@ export default function FeaturedCourses() {
                   ))}
                 </ul>
 
-                {/* Swap for <Link to={`/courses/${course.slug}`}> once React Router is added */}
-                <a
-                  href="#"
-                  aria-label={`Explore course: ${course.title}`}
-                  className="mt-9 inline-flex h-12 items-center gap-2 rounded-btn bg-accent px-7 text-base font-medium text-navy transition-colors duration-200 hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  Explore Course
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </a>
+                <Button href={course.path ?? '/courses/basic-to-advance'} size="lg" className="mt-9">
+                  Become a student
+                </Button>
               </div>
 
               {/* Course thumbnail panel — founder portrait + course title, desktop only */}
@@ -142,7 +121,7 @@ export default function FeaturedCourses() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      'linear-gradient(100deg, #0b1028 0%, #070a1c 38%, #000 62%)',
+                      'linear-gradient(100deg, #171717 0%, #111111 42%, #080808 70%)',
                   }}
                 />
 
@@ -161,7 +140,7 @@ export default function FeaturedCourses() {
                 />
 
                 {/* Cyan glow behind the portrait */}
-                <div className="absolute -right-16 top-1/2 h-[85%] w-[45%] -translate-y-1/2 rounded-full bg-accent/15 blur-3xl transition-colors duration-300 group-hover:bg-accent/25" />
+                <div className="absolute -right-16 top-1/2 h-[70%] w-[40%] -translate-y-1/2 rounded-full bg-accent/10 blur-3xl" />
 
                 {/* Founder portrait — flipped to face the course title, zoomed in,
                     edge masked so its black background dissolves into the panel.
@@ -191,13 +170,12 @@ export default function FeaturedCourses() {
                     {titleAccent}
                   </p>
 
-                  {/* Dashed separator + current year, drafting-sheet style */}
                   <p className="mt-4 flex items-center gap-3">
-                    <span className="block h-px w-12 border-t border-dashed border-accent/50" />
-                    <span className="font-mono text-sm font-medium tracking-[0.35em] text-accent">
-                      {currentYear}
+                    <span className="block h-px w-8 border-t border-dashed border-accent/50" />
+                    <span className="font-mono text-xs font-medium tracking-[0.18em] text-accent">
+                      January 2027
                     </span>
-                    <span className="block h-px w-12 border-t border-dashed border-accent/50" />
+                    <span className="block h-px w-8 border-t border-dashed border-accent/50" />
                   </p>
 
                   <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-btn border border-gold/40 bg-gold/10 px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-gold">

@@ -88,7 +88,7 @@ export default function MethodStep({
           </span>
           <span aria-hidden="true" className="h-px flex-1 bg-line" />
         </div>
-        <h3 className="mt-4 text-lg font-semibold uppercase tracking-[0.06em] md:text-[15px] lg:text-xl">
+        <h3 className="mt-4 text-lg font-semibold md:text-[15px] lg:text-xl">
           {title}
         </h3>
         <p className="mt-2.5 text-sm leading-relaxed text-muted">{description}</p>

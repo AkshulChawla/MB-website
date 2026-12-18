@@ -26,7 +26,7 @@ export default function DifferentiatorCard({
 }: DifferentiatorCardProps) {
   return (
     <li className={`group ${className}`} style={style}>
-      <Card className="h-full transition-all duration-200 group-hover:-translate-y-1 group-hover:border-accent/35">
+      <Card className="h-full transition-colors duration-200 group-hover:border-line-strong">
         <div className="flex items-center justify-between gap-3">
           <span
             aria-hidden="true"
@@ -43,7 +43,7 @@ export default function DifferentiatorCard({
             {number}
           </span>
         </div>
-        <h3 className="mt-5 text-base font-semibold uppercase tracking-[0.06em]">{title}</h3>
+        <h3 className="mt-5 text-base font-semibold">{title}</h3>
         <p className="mt-2.5 text-sm leading-relaxed text-muted">{description}</p>
       </Card>
     </li>

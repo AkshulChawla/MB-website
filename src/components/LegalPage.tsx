@@ -137,7 +137,6 @@ export default function LegalPage({
   title,
   eyebrow,
   description,
-  sheetLabel,
   sections,
   banner,
 }: LegalPageProps) {
@@ -153,17 +152,6 @@ export default function LegalPage({
     <main>
       <section className="relative overflow-hidden border-b border-line" aria-labelledby="legal-heading">
         <BlueprintBackground />
-
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden lg:block">
-          <div className="absolute inset-y-16 left-5 w-px bg-line" />
-          <div className="absolute left-[17px] top-1/3 h-10 w-[3px] rounded-full bg-accent/30" />
-        </div>
-        <p
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-6 right-8 hidden font-mono text-[10px] tracking-[0.2em] text-muted/40 md:block"
-        >
-          {sheetLabel}
-        </p>
 
         <Container className="relative">
           <div className="animate-fade-up max-w-3xl py-16 sm:py-20 lg:py-24">
@@ -209,12 +197,7 @@ export default function LegalPage({
         </Container>
       </section>
 
-      <section className="relative overflow-hidden border-t border-line bg-surface/40">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden lg:block">
-          <div className="absolute inset-y-16 left-5 w-px bg-line" />
-          <div className="absolute left-[17px] top-1/4 h-10 w-[3px] rounded-full bg-gold/40" />
-        </div>
-
+      <section className="relative overflow-hidden border-t border-line bg-ink">
         <Container className="relative">
           <div className="py-16 sm:py-20 lg:py-24">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16 xl:gap-20">

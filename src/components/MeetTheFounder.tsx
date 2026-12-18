@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Container from './Container'
 import SectionHeading from './SectionHeading'
+import Button from './Button'
 import founderPhoto from '../assets/akshul-chawla.png'
 
 /** Founder photograph. Set to null to fall back to the blueprint placeholder. */
@@ -9,16 +10,8 @@ const FOUNDER_IMAGE: string | null = founderPhoto
 const FOUNDER_NAME = 'Akshul Chawla'
 const FOUNDER_ROLE = 'Founder, Market Blueprints'
 
-const CTA_LABEL = 'Explore the Learning Path'
-/** Future Courses page route — plain anchor for now, no router dependency. */
-const CTA_HREF = '/courses'
-
-/** Same link-as-button style used by the other homepage sections. */
-const ctaClasses =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-btn border border-line-strong ' +
-  'bg-surface px-5 text-sm font-medium text-foreground transition-colors duration-200 ' +
-  'hover:border-accent/40 hover:bg-surface-raised focus-visible:outline-2 ' +
-  'focus-visible:outline-offset-2 focus-visible:outline-accent'
+const CTA_LABEL = 'Explore the learning path'
+const CTA_HREF = '/#learning-journey'
 
 /**
  * Blueprint-style stand-in rendered until the real founder photograph is
@@ -110,22 +103,8 @@ export default function MeetTheFounder() {
       ref={sectionRef}
       id="meet-the-founder"
       aria-labelledby="meet-the-founder-heading"
-      className="relative overflow-hidden border-t border-line bg-surface/40"
+      className="relative overflow-hidden border-t border-line bg-ink"
     >
-      {/* Drafting hairline on the left — alternates with the previous section's right-edge detail */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden lg:block">
-        <div className="absolute inset-y-16 left-5 w-px bg-line" />
-        <div className="absolute left-[17px] top-1/4 h-10 w-[3px] rounded-full bg-gold/40" />
-      </div>
-
-      {/* Drawing-sheet annotation, continuing the page numbering */}
-      <p
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 right-8 hidden font-mono text-[10px] tracking-[0.2em] text-muted/40 md:block"
-      >
-        MB / MEET THE FOUNDER · 006
-      </p>
-
       <Container className="relative">
         <div className="py-20 sm:py-24 lg:py-28">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[42fr_58fr] lg:gap-x-16 lg:gap-y-10 xl:gap-x-20">
@@ -174,28 +153,20 @@ export default function MeetTheFounder() {
             >
               <div className="lg:sticky lg:top-24">
                 {FOUNDER_IMAGE ? (
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-card border border-line bg-surface">
-                    {/* Zoomed crop keeps the face as the focal point instead of the photo's headroom */}
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-card border border-line bg-navy">
                     <img
                       src={FOUNDER_IMAGE}
                       alt={`${FOUNDER_NAME}, founder of Market Blueprints`}
-                      className="h-full w-full scale-[1.3] object-cover object-top origin-[48%_28%]"
+                      className="h-full w-full scale-[1.18] object-cover object-[center_18%]"
                     />
-                    {/* Navy vignette blends the photo's black background into the site surface */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0"
                       style={{
-                        boxShadow: 'inset 0 0 56px 20px rgb(11 16 40 / 85%)',
                         background:
-                          'linear-gradient(to top, rgb(11 16 40 / 75%), transparent 22%)',
+                          'linear-gradient(to top, rgb(8 8 8 / 88%) 0%, rgb(8 8 8 / 18%) 28%, transparent 46%)',
                       }}
                     />
-                    {/* Blueprint frame ticks, matching the rest of the design system */}
-                    <span aria-hidden="true" className="absolute left-3 top-3 h-4 w-4 border-l border-t border-accent/30" />
-                    <span aria-hidden="true" className="absolute right-3 top-3 h-4 w-4 border-r border-t border-accent/30" />
-                    <span aria-hidden="true" className="absolute bottom-3 left-3 h-4 w-4 border-b border-l border-accent/30" />
-                    <span aria-hidden="true" className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-accent/30" />
                   </div>
                 ) : (
                   <FounderPlaceholder />
@@ -286,10 +257,9 @@ export default function MeetTheFounder() {
               </p>
 
               <div className={`mt-8 ${reveal(480).className}`} style={reveal(480).style}>
-                <a href={CTA_HREF} className={ctaClasses}>
+                <Button href={CTA_HREF} variant="secondary">
                   {CTA_LABEL}
-                  <span aria-hidden="true">→</span>
-                </a>
+                </Button>
               </div>
             </div>
           </div>

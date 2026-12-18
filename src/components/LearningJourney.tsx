@@ -84,32 +84,12 @@ export default function LearningJourney() {
     >
       <BlueprintBackground />
 
-      {/* Drafting hairline on the right — alternates with the founder section's left-edge detail */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden lg:block">
-        <div className="absolute inset-y-16 right-5 w-px bg-line" />
-        <div className="absolute right-[17px] top-1/3 h-10 w-[3px] rounded-full bg-accent/30" />
-      </div>
-
-      {/* Drawing-sheet annotation, continuing the page numbering */}
-      <p
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 right-8 hidden font-mono text-[10px] tracking-[0.2em] text-muted/40 md:block"
-      >
-        MB / LEARNING JOURNEY · 007
-      </p>
-
       <Container className="relative">
         <div className="py-20 sm:py-24 lg:py-28">
           <SectionHeading
             id="learning-journey-heading"
             eyebrow="Your Learning Journey"
-            title={
-              <>
-                From Confused Beginner
-                <br />
-                to Structured Trader.
-              </>
-            }
+            title="From confused beginner to structured trader."
             description="Trading can feel overwhelming when you're trying to learn everything at once."
             className={reveal(0).className}
           />
@@ -123,13 +103,6 @@ export default function LearningJourney() {
 
           {/* Learning-path timeline */}
           <div className="mt-14 md:mt-16">
-            <p
-              aria-hidden="true"
-              className="mb-5 hidden justify-end font-mono text-[10px] uppercase tracking-[0.2em] text-muted/50 lg:flex"
-            >
-              Learning Path / 01 → 05
-            </p>
-
             <ol className="flex list-none flex-col gap-9 md:grid md:grid-cols-3 md:gap-x-5 md:gap-y-14 lg:grid-cols-5 lg:grid-rows-[auto_5rem_auto] lg:gap-y-0">
               {STAGES.map((stage, index) => (
                 <LearningStage
@@ -145,19 +118,13 @@ export default function LearningJourney() {
 
           {/* Core reminder — framed drafting-sheet statement */}
           <div
-            className={`relative mx-auto mt-16 max-w-xl rounded-card border border-line bg-surface px-6 py-7 text-center sm:px-10 lg:mt-20 ${reveal(640).className}`}
+            className={`relative mx-auto mt-16 max-w-xl border-l-2 border-accent/70 py-1 pl-6 lg:mt-20 ${reveal(640).className}`}
             style={reveal(640).style}
           >
-            <span aria-hidden="true" className="absolute left-3 top-3 h-3.5 w-3.5 border-l border-t border-accent/30" />
-            <span aria-hidden="true" className="absolute right-3 top-3 h-3.5 w-3.5 border-r border-t border-accent/30" />
-            <span aria-hidden="true" className="absolute bottom-3 left-3 h-3.5 w-3.5 border-b border-l border-accent/30" />
-            <span aria-hidden="true" className="absolute bottom-3 right-3 h-3.5 w-3.5 border-b border-r border-accent/30" />
             <p className="font-display text-xl font-medium leading-snug tracking-tight text-foreground sm:text-2xl">
               You don&rsquo;t need to learn everything at once.
               <br />
-              <span className="text-accent">
-                You need to learn the right things in the right order.
-              </span>
+              <span className="text-accent">You need the right things, in order.</span>
             </p>
           </div>
 
@@ -166,7 +133,9 @@ export default function LearningJourney() {
             className={`mt-10 flex justify-center ${reveal(720).className}`}
             style={reveal(720).style}
           >
-            <Button size="lg">Start Your Learning Journey</Button>
+            <Button href="/#courses" size="lg">
+              Start Your Learning Journey
+            </Button>
           </div>
         </div>
       </Container>

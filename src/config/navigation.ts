@@ -1,9 +1,10 @@
 /**
  * Centralized navigation data for the public website.
  *
- * Dedicated course/about/contact routes are not built yet, so items with
- * an `anchor` still point at the matching homepage section. Use
- * `resolveNavHref` so those links work from any page (including legal).
+ * About and contact still use homepage anchors until those dedicated
+ * routes exist. Courses has a buying page, and the nav item still
+ * points at the homepage course section. Use `resolveNavHref` so those
+ * links work from any page (including legal).
  */
 export type NavItem = {
   label: string
@@ -26,4 +27,12 @@ export const NAV_LINKS: NavItem[] = [
   { label: 'Contact', path: '/contact', anchor: '#contact' },
 ]
 
-export const LOGIN_LINK: NavItem = { label: 'Login', path: '/login' }
+/**
+ * Live student portal, opened in a new tab. The app sends `/` to
+ * `/student/login`. A direct link to `/student/login` 404s on Amplify
+ * until a rewrite serves the app for that path, so Login opens the portal root.
+ */
+export const LOGIN_LINK: NavItem = {
+  label: 'Login',
+  path: 'https://mb-student-portal.amplify.app/',
+}

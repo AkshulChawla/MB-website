@@ -102,22 +102,8 @@ export default function FAQ() {
       ref={sectionRef}
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative overflow-hidden border-t border-line bg-surface/40"
+      className="relative overflow-hidden border-t border-line"
     >
-      {/* Drafting hairline on the left — alternates with the learning journey's right-edge detail */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden lg:block">
-        <div className="absolute inset-y-16 left-5 w-px bg-line" />
-        <div className="absolute left-[17px] top-1/4 h-10 w-[3px] rounded-full bg-accent/30" />
-      </div>
-
-      {/* Drawing-sheet annotation, continuing the page numbering */}
-      <p
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 right-8 hidden font-mono text-[10px] tracking-[0.2em] text-muted/40 md:block"
-      >
-        MB / FAQ · 008
-      </p>
-
       <Container className="relative">
         <div className="py-20 sm:py-24 lg:py-28">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[38fr_62fr] lg:gap-16 xl:gap-20">
@@ -125,24 +111,11 @@ export default function FAQ() {
             <div className="lg:self-start lg:sticky lg:top-24">
               <SectionHeading
                 id="faq-heading"
-                eyebrow="Frequently Asked Questions"
-                title="Questions Before You Start?"
+                eyebrow="Frequently asked questions"
+                title="Questions before you start."
                 description="A few things worth knowing before you begin your learning journey with Market Blueprints."
                 className={reveal(0).className}
               />
-
-              {/* Tiny geometric node — blueprint detail, decoration only */}
-              <div
-                aria-hidden="true"
-                className={`mt-10 hidden items-center gap-3 lg:flex ${reveal(120).className}`}
-                style={reveal(120).style}
-              >
-                <span className="h-1.5 w-1.5 rounded-full border border-accent/50" />
-                <span className="h-px w-16 bg-line-strong" />
-                <span className="font-mono text-[10px] tracking-[0.2em] text-muted/50">
-                  07 QUESTIONS
-                </span>
-              </div>
             </div>
 
             {/* Accordion column */}
